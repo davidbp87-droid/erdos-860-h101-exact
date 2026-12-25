@@ -1,0 +1,8 @@
+{
+  "convention": "Window = t consecutive integers a..a+t-1 (positions 0..t-1), i.e. open interval (m,m+L) with m=a-1, L=t+1. A deficient window for primes <= N proves h(N) >= t+2.",
+  "witness": {"N": 101, "t": 212, "a": 18450771924385,
+    "S": [71,73,79,83,89,97,101], "H": [58,62,70,141,143,159],
+    "multiples": {"71":[70,141],"73":[70,143],"79":[62,141],"83":[58,141],"89":[70,159],"97":[62,159],"101":[58,159]}},
+  "unsat": {"N": 101, "t": 213, "solver": "CaDiCaL 1.9.5 via python-sat, totalizer cardinality, shift-symmetry r_{2,0}", "time_seconds": 2497.59, "vars": 3419, "clauses": 73770},
+  "conclusion": "h(101) = 214"
+}

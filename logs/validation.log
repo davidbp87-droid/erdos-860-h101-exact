@@ -1,0 +1,30 @@
+== 23 37 cadical
+primes 9 t 37 vars 433 clauses 2431
+SAT time 0.01
+S [19, 23]
+H [18]
+residues {19: [18], 23: [18]}
+== 23 37 glucose
+primes 9 t 37 vars 433 clauses 2431
+SAT time 0.1
+S [19, 23]
+H [18]
+residues {19: [18], 23: [18]}
+== 23 38 cadical
+primes 9 t 38 vars 441 clauses 2493
+UNSAT time 0.02
+== 23 38 glucose
+primes 9 t 38 vars 441 clauses 2493
+UNSAT time 0.09
+== 59 111 cadical
+primes 17 t 111 vars 1534 clauses 19295
+UNSAT time 15.31
+== 59 111 glucose
+primes 17 t 111 vars 1534 clauses 19295
+UNSAT time 8.39
+== 59 112 cadical
+primes 17 t 112 vars 1544 clauses 19449
+UNSAT time 14.11
+== 59 112 glucose
+primes 17 t 112 vars 1544 clauses 19449
+UNSAT time 7.31

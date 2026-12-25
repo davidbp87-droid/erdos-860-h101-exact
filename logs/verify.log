@@ -1,0 +1,3 @@
+OK N=101 t=212 a=18450771924385: |S|=7 |H|=6 max matching=25 < 26; h(101) >= 214
+OK negative control: a+1 does not pass same Hall check (|H'|=7)
+ALL CHECKS PASSED
