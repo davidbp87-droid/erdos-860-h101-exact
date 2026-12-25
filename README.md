@@ -38,9 +38,15 @@ r_{p,c} (multiples of p in the window are at positions j ≡ c mod p; exactly
 one c per p — residues for distinct primes are independent by CRT), h_j
 (position j is hit by S). Clauses s_p ∧ r_{p,c} ⇒ h_j for j ≡ c (mod p);
 cardinality sum h <= sum s - 1 (totalizer encoding) and sum s >= 2.
-One symmetry-breaking unit clause r_{2,0}: translating the window by 1 sends
-every residue c_p to c_p - 1, so any deficient window can be translated until
-c_2 = 0 without changing deficiency; hence no deficient window is lost.
+Unit clause r_{2,0} (corrected justification, 2026-12-25): the original
+text claimed this was without loss by translating the window; that
+reason is wrong, since translation changes the hit set at the boundary.
+The clause is nevertheless harmless: in a deficient window 2 cannot lie
+in S (multiples of 2 occupy at least 106 of the 213 positions, while
+|S| - 1 <= 25), and with s_2 false the clauses mentioning r_{2,c} are
+vacuous, so fixing r_{2,0} excludes no deficient window. The same
+argument gives s_p false for p = 3, 5, 7 (at least 71, 42, 30 hits);
+those unit clauses are included in the certificate CNF below.
 Solver phase hints (prefer large primes in S) do not affect correctness.
 
 ## Verification
@@ -53,7 +59,9 @@ Solver phase hints (prefer large primes in S) do not affect correctness.
   h(23) = 39 (t=37 SAT, t=38 UNSAT) and consistency with h(59) = 112
   (t=111 UNSAT); see `logs/validation.log`.
 - Caveat: the t=213 UNSAT currently rests on CaDiCaL; no DRAT/LRAT
-  certificate is included. A Glucose 4 re-run of the decisive instance was
+  certificate for it is included yet (the decisive CNF is shipped in
+  `proofs/h101_t213.cnf`, regenerable by `code/make_cnf.py`, with a
+  DRAT proof for the h(23) validation instance; see FOLLOWUP.md). A Glucose 4 re-run of the decisive instance was
   launched 25 Dec 2026 (`logs/n101_t213_glucose.log`); check that log for
   its outcome before relying on two-solver confirmation.
 
