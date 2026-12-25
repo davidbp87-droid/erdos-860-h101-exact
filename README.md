@@ -28,8 +28,9 @@ no deficient (t+1)-window.
   h(n) for primes n <= 97, ending h(97) = 202, and gave lower bounds
   h(101) >= 214, h(113) >= 292, h(131) >= 310).
 - Upper bound h(101) <= 214: no deficient window of t = 213 integers exists.
-  Proved by SAT UNSAT (CaDiCaL 1.9.5 via python-sat, 3419 variables,
-  73770 clauses, 2497.59 s solver time; log in `logs/`).
+  Proved by SAT UNSAT with a DRAT certificate (see Verification):
+  certificate CNF `proofs/h101_t213.cnf` (2779 variables, 57334 clauses),
+  CaDiCaL 3.1.1 UNSAT 25 Dec 2026, drat-trim `s VERIFIED`.
 
 ## Encoding
 
@@ -58,12 +59,24 @@ Solver phase hints (prefer large primes in S) do not affect correctness.
   Encoding validated against known values with both CaDiCaL and Glucose 4:
   h(23) = 39 (t=37 SAT, t=38 UNSAT) and consistency with h(59) = 112
   (t=111 UNSAT); see `logs/validation.log`.
-- Caveat: the t=213 UNSAT currently rests on CaDiCaL; no DRAT/LRAT
-  certificate for it is included yet (the decisive CNF is shipped in
-  `proofs/h101_t213.cnf`, regenerable by `code/make_cnf.py`, with a
-  DRAT proof for the h(23) validation instance; see FOLLOWUP.md). A Glucose 4 re-run of the decisive instance was
-  launched 25 Dec 2026 (`logs/n101_t213_glucose.log`); check that log for
-  its outcome before relying on two-solver confirmation.
+- DRAT certificate for the decisive t=213 UNSAT (25 Dec 2026):
+  `proofs/h101_t213.cnf` (regenerable by `code/make_cnf.py`, sha256
+  b677de69402653013a8bf1690f946195ad6eca76b17f6dbba85ed6cd4e090d9c) and
+  `proofs/h101_t213.core.drat.zst` (66,364,405 bytes, sha256
+  aad9e2528660669a7289177227cd7a4a155b06a167dfd1d908173c9119ae5e16):
+  zstd-compressed trimmed core DRAT proof (306,557,188 bytes decompressed,
+  sha256 d4de998e8f1cdc065c7a587a00ae115360e5fd1634af2f0a6d5e6b20ae16915f).
+  CaDiCaL 3.1.1 produced the full binary DRAT proof (600,867,399 bytes,
+  sha256 6a6a2b141061669fdc3c56a9ab4993bc9083b6530f67a9debf959fa997aaa612,
+  not shipped for size); drat-trim verified it (`s VERIFIED`, 824.817 s,
+  21,920 of 57,334 clauses in core, 2,384,363 of 4,218,120 lemmas in core,
+  0 RAT lemmas; `logs/h101_t213_drat-trim.log`) and emitted the trimmed
+  core proof shipped here. The shipped trimmed core proof was itself re-verified by drat-trim
+  (`s VERIFIED`, 506.568 s, 0 RAT lemmas;
+  `logs/h101_t213_drat-trim-core.log`). Check with:
+  `zstd -d proofs/h101_t213.core.drat.zst` then
+  `drat-trim proofs/h101_t213.cnf proofs/h101_t213.core.drat`.
+  A DRAT proof for the h(23) validation instance is also included.
 
 ## Novelty check (25 December 2026)
 

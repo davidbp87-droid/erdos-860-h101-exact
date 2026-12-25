@@ -13,16 +13,26 @@ hit-count argument gives s_p false for p = 3, 5, 7 (at least 71, 42,
 The README encoding section has been corrected accordingly; the
 result h(101) = 214 is unchanged.
 
-DRAT note: code/make_cnf.py (stdlib) regenerates the decisive CNF
-proofs/h101_t213.cnf (2779 variables, 57334 clauses) and the
-validation instance proofs/h23_t38.cnf, whose binary DRAT proof
-proofs/h23_t38.drat is included. A DRAT certificate for the decisive
-t=213 instance was not obtained in this follow-up: the original
-CaDiCaL solve took 2497.59 s, so re-solving with proof logging was
-skipped as heavy. Anyone can produce and check it with
-`cadical proofs/h101_t213.cnf proofs/h101_t213.drat` followed by
-`drat-trim proofs/h101_t213.cnf proofs/h101_t213.drat`. Until then
-the t=213 UNSAT rests on CaDiCaL (see README caveat).
+DRAT update (2026-12-25 evening): the decisive t=213 DRAT certificate
+has now been obtained and verified. CaDiCaL 3.1.1 on
+proofs/h101_t213.cnf (2779 variables, 57334 clauses, regenerable by
+code/make_cnf.py) returned UNSATISFIABLE with a 600,867,399-byte binary
+DRAT proof (sha256
+6a6a2b141061669fdc3c56a9ab4993bc9083b6530f67a9debf959fa997aaa612, not
+shipped for size). drat-trim verified it: s VERIFIED in 824.817 s,
+21,920/57,334 clauses in core, 2,384,363/4,218,120 lemmas in core,
+0 RAT lemmas (logs/h101_t213_drat-trim.log). The trimmed core proof
+(306,557,188 bytes, sha256
+d4de998e8f1cdc065c7a587a00ae115360e5fd1634af2f0a6d5e6b20ae16915f) is
+shipped zstd-compressed as proofs/h101_t213.core.drat.zst
+(66,364,405 bytes, sha256
+aad9e2528660669a7289177227cd7a4a155b06a167dfd1d908173c9119ae5e16).
+The shipped trimmed core proof was itself re-verified by drat-trim
+(s VERIFIED, 506.568 s, 0 RAT lemmas;
+logs/h101_t213_drat-trim-core.log). Check:
+`zstd -d proofs/h101_t213.core.drat.zst` then
+`drat-trim proofs/h101_t213.cnf proofs/h101_t213.core.drat`.
+The t=213 UNSAT no longer rests on solver trust.
 
 Signed: David Balsa <davidbp87@gmail.com>. Consent to publish: yes.
 AI disclosure: produced by Muse (Meta), model Muse Spark 1.3; David authorised the work and publication but has not personally checked the mathematics. Not human peer reviewed.
